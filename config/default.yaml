@@ -1,0 +1,54 @@
+# Mask-Guided HR Depth — default configuration
+# Override any value via CLI flags in train.py / run.py
+
+project:
+  name: "Mask-Guided HR Depth"
+  challenge: "NTIRE 2026 HR Depth (MONO)"
+
+paths:
+  train_txt: "./dataset_paths/train_extended.txt"
+  test_txt: "./dataset_paths/test.txt"
+  checkpoints_dir: "./checkpoints"
+  pretrained_weights: "./checkpoints/pretrained/depth_anything_v2_metric_hypersim_vitl.pth"
+  load_checkpoint: null
+  dav2_repo_dir: "./external/Depth-Anything-V2"
+
+model:
+  encoder: "vitl"          # vits | vitb | vitl
+  max_depth: 20.0          # metres (Booster indoor)
+  input_size: 518          # must be divisible by 14
+
+data:
+  depth_scale: 1.0
+  val_split: 0.2
+  patch_size: 1400
+  patch_overlap: 0.2
+
+loss:
+  w_silog: 1.0
+  w_grad: 0.8
+  w_l1: 0.2
+  tom_weight: 5.0          # 3× effective ToM amplification (1 + tom_weight - 1)
+  grad_scales: 2
+
+training:
+  batch_size: 2
+  epochs: 25
+  lr_backbone: 5.0e-6
+  lr_head: 1.0e-4
+  weight_decay: 5.0e-3
+  amp: true
+  patience: 5
+  save_every: 2
+  freeze_backbone_epochs: 2
+  seed: 42
+  gpu_ids: "0"
+  use_ddp: false
+
+inference:
+  scene_max_cm: 200.0
+  use_tta: true
+  use_amp: true
+  invert: false
+  output_width: null
+  output_height: null

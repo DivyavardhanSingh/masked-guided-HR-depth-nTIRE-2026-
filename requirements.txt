@@ -1,0 +1,20 @@
+# PyTorch (CUDA 11.8) — adjust index URL for your CUDA version
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# Core dependencies
+numpy>=1.23.0
+opencv-python>=4.8.0
+pillow>=9.5.0
+tqdm>=4.65.0
+scipy>=1.10.0
+pyyaml>=6.0
+
+# Model backends
+timm>=0.9.0
+transformers>=4.35.0
+huggingface_hub>=0.19.0
+
+# Optional (evaluation / metrics)
+pytorch_msssim>=1.0.0
